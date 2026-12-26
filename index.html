@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Tiếng Anh lớp 3</title>
+<style>
+:root{--ink:#2b2352;--card:#fff;--line:#c9bfff;--main:#6b4eff;--ok:#127a44;--no:#c4202f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#f3f0ff;--card:#2a2547;--line:#5a4fa0;--main:#8f79ff;--ok:#5fe39b;--no:#ff8b93}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Comic Sans MS","Chalkboard SE",cursive,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(120deg,#ffd6e8,#fff1a8,#b8f2d0,#b9e0ff,#e3ccff);background-size:400% 400%;animation:bg 14s ease infinite}
+@media (prefers-color-scheme:dark){body{background-image:linear-gradient(120deg,#3a1f4d,#1d3557,#14463f,#47305f)}}
+@keyframes bg{50%{background-position:100% 50%}}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#sky span{position:absolute;font-size:32px;opacity:.5;animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-45px) rotate(25deg)}}
+main{position:relative;z-index:1;max-width:820px;margin:auto;padding:14px}
+header,section,.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;margin-bottom:16px}
+header{display:flex;gap:14px;align-items:center}header svg{width:90px;flex:none}
+h1{font-size:1.5rem;margin:0 0 6px}h2{font-size:1.15rem;margin:0 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:9px 15px;background:var(--main);color:#fff}
+:focus-visible{outline:4px solid #ff9f1c}
+.q{border:3px solid var(--line);border-radius:18px;padding:12px;margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{background:none;color:var(--ink);border:3px solid var(--line);padding:6px}
+.opt svg,.pic svg{width:100%;display:block;background:#fff;border-radius:10px}
+.opt.sel{border-color:#ff9f1c;box-shadow:0 0 0 4px #ff9f1c}
+.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+input.ans{width:58px;text-align:center;font-size:1.3rem;border:3px solid var(--line);border-radius:10px;background:none;text-transform:uppercase}
+input#name{border:2px solid var(--line);border-radius:10px;padding:6px;background:none;max-width:100%}
+.q.ok{border-color:var(--ok)}.q.no{border-color:var(--no)}
+.opt.right{border-color:var(--ok);box-shadow:0 0 0 4px var(--ok)}
+.opt.wrong{border-color:var(--no);box-shadow:0 0 0 4px var(--no)}
+.fb{margin-top:8px;line-height:1.5}.ok>.fb b{color:var(--ok)}.no>.fb b{color:var(--no)}
+.fb select{background:var(--card);border:2px solid var(--no);border-radius:8px;max-width:100%;padding:4px}
+.shake{animation:sh .4s 2}@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.conf{position:fixed;width:10px;height:14px;z-index:30;pointer-events:none;animation:drop 1.6s ease-in forwards}
+@keyframes drop{to{transform:translateY(105vh) rotate(700deg)}}
+#modal{position:fixed;inset:0;background:#0008;z-index:20;overflow:auto;padding:14px;display:none}
+#modal .box{max-width:720px;margin:auto}
+@media (max-width:520px){.opts{gap:5px;font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.split{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:start}.read{position:sticky;top:8px;line-height:1.8}
+@media (max-width:600px){.split{grid-template-columns:1fr}.read{position:static}}
+.chip{margin:3px;background:none;color:var(--ink);border:3px solid var(--line)}.chip.sel{border-color:#ff9f1c;box-shadow:0 0 0 3px #ff9f1c}.chip:disabled{opacity:.4}
+input.txt,.fix input,select.m{border:3px solid var(--line);border-radius:10px;padding:5px;background:var(--card);max-width:100%}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+<header>
+<svg viewBox="0 0 100 100" aria-label="Bạn mèo con"><path d="M18 45L20 8L45 27M82 45L80 8L55 27" fill="#f79a3e"/><circle cx="50" cy="55" r="36" fill="#f79a3e"/><path d="M42 21v13M50 19v17M58 21v13" stroke="#c9621b" stroke-width="4"/><ellipse cx="50" cy="69" rx="22" ry="15" fill="#fff3df"/><circle cx="36" cy="50" r="5" fill="#222"/><circle cx="64" cy="50" r="5" fill="#222"/><path d="M45 62h10l-5 6zM40 73q5 6 10-2q5 8 10 2M10 62l20 4M10 74l20-3M90 62l-20 4M90 74l-20-3" stroke="#6b3b12" stroke-width="2" fill="none"/><path d="M25 85q25 16 50 0l-3 12q-22 9-44 0z" fill="#2bb673"/></svg>
+<div><h1>Cùng Mèo Cam ôn tập</h1>Unit 1 đến Unit 10, 52 câu hỏi.<br><label>Tên của con: <input id="name"></label></div>
+</header>
+<div id="app"></div>
+<p style="text-align:center"><button id="submit">Nộp bài</button> <button id="show" hidden>Xem báo cáo</button> <button id="again" hidden>Làm lại</button></p>
+<p id="warn" role="status" style="text-align:center"></p>
+</main>
+<div id="modal"><div class="box" id="report"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const INK="#334155",SKIN="#ffd9b8",BLUE="#a5d8ff",GREEN="#b2e8c2",PINK="#ffc2d4",YEL="#ffe58a",ORG="#ffbe85",PUR="#d0c4ff",BRN="#c99a73",HAIR="#6b4636",W="#fff";
+const svg=(bg,floor,s)=>`<svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" fill="${bg}"/><path d="M0 128Q100 116 200 128V160H0Z" fill="${floor}"/><g stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${s}</g></svg>`;
+const P=(d,f="none",x="")=>`<path d="${d}" fill="${f}" ${x}/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const R=(x,y,w,h,f,rx=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}"/>`;
+const E=(x,y,a,b,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" opacity="${o}" stroke="none"/>`;
+const sh=(x,y,a)=>E(x,y,a,6,INK,.15);
+const hi=d=>P(d,"none",'stroke="#fff" opacity=".85"');
+const limb=(d,f=SKIN)=>P(d,"none",'style="stroke-width:12"')+P(d,"none",`style="stroke:${f};stroke-width:7"`);
+const note=(x,y)=>C(x,y,5,PUR)+P(`M${x+5} ${y}v-20q10 2 10 10`);
+function head(h,open){
+ const back=h=="tied"?C(-30,6,12,HAIR)+C(30,6,12,HAIR):"";
+ const top=h=="curly"?[[-25,-10],[-18,-23],[-6,-29],[8,-29],[20,-22],[26,-9]].map(a=>C(a[0],a[1],10,HAIR)).join(""):P("M-30 0C-34-42 34-42 30 0Q22-6 16-17Q0-4-30 0Z",HAIR);
+ const eye=x=>E(x,2,5,6,INK)+E(x+2,0,2,2,W)+E(x-1.5,5,1,1,W);
+ return back+C(0,0,30,SKIN)+top+eye(-11)+eye(11)+E(-19,11,6,3.5,"#ff8fab",.55)+E(19,11,6,3.5,"#ff8fab",.55)+(open?E(0,17,6,7,"#9f3a4a"):P("M-8 13q8 9 16 0"))+hi("M-16-20q7-6 15-5")+(h=="tied"?C(-28,-4,4,PINK)+C(28,-4,4,PINK):"")}
+// nhân vật chibi: (x,y) là vị trí bàn chân, k là tỉ lệ
+function chibi(x,y,k,{hair="short",shirt=BLUE,l="M-13-34L-24-18",r="M13-34L24-18",open=false,extra=""}={}){
+ return sh(x,y,28*k)+`<g transform="translate(${x} ${y}) scale(${k})" stroke-width="${2.5/k}">${R(-12,-16,10,14,"#7c93c3",3)}${R(2,-16,10,14,"#7c93c3",3)}${R(-16,-6,14,7,"#64748b",3)}${R(2,-6,14,7,"#64748b",3)}${P("M-18-13Q-18-44 0-44Q18-44 18-13Z",shirt)}${P("M-7-42L0-35L7-42",W)}${limb(l)}${limb(r)}<g transform="translate(0 -68)">${head(hair,open)}</g>${extra}</g>`}
+const room=(s,wall="#eef4ff")=>svg(wall,"#f6dfc4",R(14,16,38,32,"#cdeafe")+P("M33 16v32M14 32h38")+s);
+const glasses=C(-11,-66,9,"none")+C(11,-66,9,"none")+P("M-2-66h4");
+const hat=P("M-22-92C-42-112-14-126 0-113C14-126 42-112 22-92Z",W)+R(-22,-97,44,10,W,3);
+const pawn=(x,f)=>C(x,101,4,f)+P(`M${x-3} 105l-3 11h12l-3-11Z`,f);
+
+const art={
+bill:room(chibi(100,148,1.22,{hair:"curly",shirt:BLUE,extra:glasses})),
+nam:room(chibi(100,148,1.22,{shirt:GREEN}),"#fff6d8"),
+linh:room(chibi(100,148,1.22,{hair:"tied",shirt:PINK}),"#f3eeff"),
+swimming:svg("#dff3ff","#8fd3f4",C(170,28,15,YEL)+limb("M122 100C130 30 178 45 168 100")+`<g transform="translate(88 82) scale(1.25)" stroke-width="2">${head("short")}</g>`+P("M0 112q17-12 33 0t34 0t33 0t33 0t34 0t33 0V160H0Z","#8fd3f4")+hi("M25 130q12-8 24 0M120 142q12-8 24 0")+C(58,104,4,W)+C(142,108,5,W)),
+singing:svg("#f3eeff",PINK,chibi(92,148,1.2,{hair:"tied",shirt:PUR,r:"M13-34Q34-28 18-45",open:true})+R(108,93,8,22,"#64748b")+C(112,90,9,"#cbd5e1")+hi("M107 87q3-4 7-3")+note(34,58)+note(160,48)+note(170,102)),
+cooking:svg("#fff1e6","#e9d3bd",chibi(68,150,1.1,{shirt:W,r:"M13-34L34-30",extra:hat})+R(102,112,86,36,BRN)+R(118,82,54,32,"#ff9f9f",10)+R(114,78,62,8,"#cbd5e1",4)+C(145,73,5,INK)+hi("M126 92v13")+P("M130 64q-9-10 0-20M158 64q9-10 0-20")),
+ruler:svg("#eef4ff","#dbe7fb",sh(100,128,82)+`<g transform="rotate(-14 100 80)">${R(12,58,176,42,BLUE,8)}${P(Array.from({length:21},(_,i)=>`M${20+i*8} 58v${i%5?9:17}`).join(""))}${[0,1,2,3,4].map(i=>`<text x="${17+i*40}" y="91" font-size="11" fill="${INK}" stroke="none">${i*5}</text>`).join("")}${hi("M22 96h70")}</g>`),
+eraser:svg("#f3eeff","#e4dcfb",sh(102,128,72)+`<g transform="rotate(-10 100 85)">${R(28,56,146,60,ORG,18)}${R(78,52,76,68,"#fffaf0",6)}${R(78,70,76,30,BLUE,0)}${C(116,85,9,YEL)}${hi("M40 68q5-5 16-5")}</g>`),
+pencil:svg("#e8f8ee","#cdeed8",sh(100,132,78)+P("M126 68L152 22l15 9l-25 42Z",PINK)+P("M152 22l13-12l2 21Z",SKIN)+R(22,60,156,68,YEL,28)+P("M38 78H162")+P(Array.from({length:12},(_,i)=>`M${44+i*10} 74v8`).join(""))+R(153,76,10,20,"#cbd5e1")+C(72,106,4,INK)+C(100,106,4,INK)+P("M78 112q8 7 16 0")+hi("M36 96q0 16 14 22")),
+library:svg("#fff6d8","#f1d9bd",sh(100,148,85)+R(22,10,156,114,BRN,8)+[18,54,90].map(y=>R(30,y,140,30,"#fff1dc",2)+[BLUE,PINK,GREEN,YEL,PUR,ORG,BLUE,GREEN].map((f,i)=>R(35+i*16,y+4+i%3*2,13,26-i%3*2,f,2)).join("")).join("")+P("M100 138Q80 124 56 134V152Q80 142 100 154Q120 142 144 152V134Q120 124 100 138V154",W)),
+music:svg("#ffeef4","#f6dfc4",sh(92,146,80)+R(26,56,132,58,PUR,10)+R(20,104,144,22,W,3)+P(Array.from({length:11},(_,i)=>`M${32+i*12} 104v22`).join(""))+[0,1,3,4,5,7,8,10].map(i=>R(28+i*12,104,8,12,INK,1)).join("")+R(30,126,10,20,PUR,2)+R(144,126,10,20,PUR,2)+R(70,64,44,30,W)+P("M78 74h28M78 83h28")+note(45,36)+note(120,32)+note(172,70)+hi("M34 66v26")),
+play:svg("#dff3ff",GREEN,C(176,24,13,YEL)+R(14,88,12,50,BRN)+C(20,66,22,GREEN)+C(36,82,16,GREEN)+P("M56 140V55M82 140V55M56 75h26M56 95h26M56 115h26")+R(52,44,34,14,ORG)+P("M84 56C105 70 100 128 136 132V142C92 140 96 76 76 58Z",PINK)+P("M142 140l12-84h34l8 84M154 56h34M160 56v52M180 56v52")+R(154,106,32,8,YEL,3)+sh(100,146,80)),
+A:svg("#dff3ff",GREEN,P("M10 148L45 122H190M100 160l15-38",W)+chibi(82,148,1.15,{shirt:ORG,r:"M13-34L38-48"})+P("M126 92l16-20")+`<ellipse cx="154" cy="56" rx="17" ry="23" fill="#eef4ff" transform="rotate(38 154 56)"/>`+P("M145 48l19 17M157 41l8 10M141 61l10 10")+P("M172 22l-14-10l-5 16Z",W)+C(174,25,6,PINK)),
+B:room(chibi(62,148,1.15,{hair:"tied",shirt:GREEN,l:"M-13-34L-28-24",r:"M13-34Q34-34 34-60"})+R(172,96,8,48,BRN,3)+R(140,122,40,8,BRN,3)+P("M144 130v16")+chibi(140,144,.8,{shirt:BLUE})+P("M183 82V34h-9l14-18l14 18h-9v48Z",YEL,'transform="translate(-6 0)"')),
+C:svg("#fff6d8",YEL,sh(100,146,60)+P("M58 160Q60 118 100 118Q140 118 142 160Z",BLUE)+`<g transform="translate(100 72) scale(1.9)" stroke-width="1.35">${head("short")}</g>`+limb("M30 150Q42 108 73 94")+limb("M170 150Q158 108 127 94")+P("M73 94l5-7M127 94l-5-7","none",'style="stroke-width:5"')),
+D:room(R(68,12,116,44,"#8fc7a5")+hi("M80 26h38M80 40h60")+chibi(46,146,.95,{shirt:ORG,r:"M13-34L32-30"})+chibi(154,146,.95,{hair:"tied",shirt:PUR,l:"M-13-34L-32-30"})+R(30,116,140,14,BRN)+P("M42 130v24M158 130v24")+R(66,110,68,8,W,2)+[0,1,2,3].map(i=>R(66+i*17,110,8.5,8,INK,0)).join("")+`<g transform="translate(0 -6)">${pawn(78,W)+pawn(94,INK)+pawn(108,W)+pawn(122,INK)}</g>`)
+};
+
+const shuffleArray=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const label={bill:"Bill",nam:"Nam",linh:"Linh",swimming:"Swimming",singing:"Singing",cooking:"Cooking",ruler:"A blue ruler",eraser:"An orange eraser",pencil:"A yellow pencil case",library:"The library",music:"The music room",play:"The playground"};
+const G={people:"Nghe: tên và tuổi",act:"Nghe: sở thích, hoạt động",school:"Nghe: trường lớp, đồ dùng",cmd:"Nghe: mệnh lệnh",vocab:"Từ vựng",gram:"Ngữ pháp",talk:"Mẫu câu giao tiếp",read:"Đọc hiểu"};
+const Q=[
+[1,"Who is that?","people","bill",["bill","nam","linh"],"Cô bé nói “No, it isn’t. It’s Bill.” Câu “No” loại Nam, còn Linh không được nhắc đến."],
+[1,"What’s her hobby?","act","singing",["swimming","singing","cooking"],"Nghe được “She likes singing very much.” Singing là ca hát. Bài không nhắc đến bơi hay nấu ăn."],
+[1,"What school thing does Mai have?","school","eraser",["ruler","eraser","pencil"],"Mai trả lời “No, I don’t” khi được hỏi về thước, rồi nói “I have an orange eraser.” Hộp bút không được nhắc đến."],
+[1,"Where do they want to go?","school","play",["library","music","play"],"Nghe được “Let’s go to the playground!” Playground là sân chơi. Bài không nhắc đến thư viện hay phòng nhạc."],
+[2,"Tranh A","act","2",[],"Number 2: “I play badminton with my friends.” Đây là tranh chơi cầu lông."],
+[2,"Tranh B","cmd","1",[],"Number 1: “Stand up, please!” là lời mời đứng lên."],
+[2,"Tranh C","cmd","3",[],"Number 3: “Touch your eyes, please!” là hãy chạm vào mắt."],
+[2,"Tranh D","act","4",[],"Number 4: “No, I play chess in the classroom.” Bạn trai chơi cờ vua, không chơi bóng đá."],
+[3,"Phong is eight years old.","people","F",[],"Phong nói “I am nine years old.” Nine là 9, eight là 8, nên câu này sai."],
+[3,"His classroom is big and nice.","school","T",[],"Phong nói “My classroom is big and nice.” Câu này đúng."],
+[3,"He has a pink school bag and two blue pens.","school","F",[],"Phong nói cặp màu xanh lá: “a green school bag”. Hai bút xanh dương là đúng, nhưng cặp không phải màu hồng."],
+[3,"His hobby is dancing.","act","F",[],"Phong nói “My hobby is painting and swimming.” Sở thích là vẽ và bơi, không phải nhảy múa."]
+];
+const scripts=[
+[["n","Number 1."],["b","Is that Nam?"],["g","No, it isn’t. It’s Bill."],["n","Number 2."],["b","What’s her hobby?"],["g","She likes singing very much."],["n","Number 3."],["b","Do you have a ruler, Mai?"],["g","No, I don’t. I have an orange eraser."],["n","Number 4."],["g","Let’s go to the playground!"],["b","OK, let’s go!"]],
+[["n","Number 1."],["t","Stand up, please!"],["s","Yes, Ms Hoa."],["n","Number 2."],["b","What do you do at break time?"],["g","I play badminton with my friends."],["n","Number 3."],["t","Touch your eyes, please!"],["s","Okay!"],["n","Number 4."],["g","Do you play football at break time?"],["b","No, I play chess in the classroom."]],
+[["b","Hi! My name is Phong. I am nine years old. This is my school. My classroom is big and nice. Look! I have a green school bag and two blue pens. At break time, I play football with my friends. My hobby is painting and swimming."]]
+];
+
+const ans=Array(12).fill("");let done=false;
+const titles=["Task 1. Listen and circle","Task 2. Listen and number (điền 1 đến 4)","Task 3. Listen and write T (True) or F (False)"];
+const picOrder=shuffleArray([4,5,6,7]);
+$("#app").innerHTML=titles.map((h,k)=>{
+ const ids=k==1?picOrder:Q.map((q,i)=>i).filter(i=>Q[i][0]==k+1);
+ const body=ids.map((i,n)=>{const q=Q[i];
+  if(k==0)return `<div class="q" id="q${i}"><p>${n+1}. ${q[1]}</p><div class="opts">${shuffleArray([...q[4]]).map((o,j)=>`<button class="opt" data-i="${i}" data-v="${o}" aria-pressed="false">${art[o]}${"ABC"[j]}. ${label[o]}</button>`).join("")}</div></div>`;
+  if(k==1)return `<div class="q pic" id="q${i}">${art["ABCD"[i-4]]}<p>Tranh ${n+1}: <input class="ans" maxlength="1" inputmode="numeric" data-i="${i}" aria-label="Số thứ tự tranh ${n+1}"></p></div>`;
+  return `<div class="q" id="q${i}">${n+1}. ${q[1]} <input class="ans" maxlength="1" data-i="${i}" aria-label="T hoặc F câu ${n+1}"></div>`}).join("");
+ return `<section><h2>${titles[k]}</h2><button onclick="play(${k},0)">▶ Nghe</button> <button onclick="pause(${k})">⏸ Tạm dừng / Tiếp tục</button> <button onclick="play(${k},0)">↻ Đọc lại</button><p id="st${k}" role="status"></p><div class="${k==1?"pics":""}">${body}</div></section>`}).join("");
+// đặt tên tranh theo vị trí hiển thị
+picOrder.forEach((i,n)=>Q[i][1]="Tranh "+(n+1));
+
+/* Phần đọc và viết */
+const alt={};
+function add(ex,prompt,g,a,ex2){ans.push("");return Q.push([ex+3,prompt,g,a,[],ex2])-1}
+const box=(i,n,h)=>`<div class="q" id="q${i}"><p>${n+1}. ${Q[i][1]}</p>${h}</div>`;
+const mc=(i,o)=>`<div class="opts" style="grid-template-columns:repeat(${o.length},1fr)">${shuffleArray([...o]).map((v,j)=>`<button class="opt" data-i="${i}" data-v="${v}" aria-pressed="false">${"ABCD"[j]}. ${v}</button>`).join("")}</div>`;
+const inp=i=>`<input class="txt" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời">`;
+const chips=(i,parts,sep)=>`<div class="pick" data-i="${i}" data-sep="${sep}">${parts.map(x=>`<button class="chip lock">${x}</button>`).join(" ")}<p>→ <span class="out"></span> <button class="clr lock">Xóa làm lại</button></p></div>`;
+const sec=(title,body)=>`<section><h2>${title}</h2>${body}</section>`;
+const split=(l,r)=>`<div class="split"><div class="q read">${l}</div><div>${r}</div></div>`;
+let h="";
+h+=sec("Exercise 1. Choose the odd one out",[
+[["library","playground","gym","eraser"],"eraser","Eraser (cục tẩy) là đồ dùng học tập. Ba từ còn lại là địa điểm."],
+[["orange","swimming","purple","brown"],"swimming","Swimming (bơi) là hoạt động. Ba từ còn lại là màu sắc."],
+[["stand up","mouth","sit down","come in"],"mouth","Mouth (cái miệng) là bộ phận cơ thể. Ba cụm còn lại là mệnh lệnh."],
+[["chess","badminton","notebook","football"],"notebook","Notebook (quyển vở) là đồ dùng. Ba từ còn lại là trò chơi, môn thể thao."]
+].map(([o,a,e],n)=>{const i=add(1,"Chọn từ khác loại","vocab",a,e);return box(i,n,mc(i,o))}).join(""));
+h+=sec("Exercise 2. Unscramble the letters",[
+["enos","nose","bộ phận cơ thể","Nose là cái mũi."],["aclssroom","classroom","phòng học","Classroom gồm class (lớp) và room (phòng)."],["ipantngi","painting","sở thích","Painting là vẽ tranh, kết thúc bằng -ing."],["lerur","ruler","đồ dùng học tập","Ruler là cái thước kẻ."]
+].map(([l,a,p,e],n)=>{const i=add(2,"Bấm chữ cái để xếp từ ("+p+")","vocab",a,e);return box(i,n,chips(i,[...l],""))}).join(""));
+const fill=(ex,title,rows)=>sec(title,rows.map(([s,a,e],n)=>{const i=add(ex,s,"gram",a,e);return box(i,n,inp(i))}).join(""));
+h+=fill(3,"Exercise 3. Fill in: a or an",[
+["I have ____ orange school bag.","an","Orange bắt đầu bằng nguyên âm o nên dùng an."],["What’s this? – It’s ____ ear.","an","Ear bắt đầu bằng nguyên âm e nên dùng an."],["Do you have ____ pencil case?","a","Pencil bắt đầu bằng phụ âm p nên dùng a."],["Look! It’s ____ eraser on the desk.","an","Eraser bắt đầu bằng nguyên âm e nên dùng an."]]);
+h+=fill(4,"Exercise 4. Fill in: am, is or are",[
+["How old ____ your brother? – He is nine years old.","is","Your brother là một người (số ít) nên dùng is."],["What colour ____ the pens? – They’re blue.","are","The pens là số nhiều nên dùng are."],["Hello! I ____ Linh. Nice to meet you.","am","Chủ ngữ I đi với am."],["Is this our music room? – Yes, it ____.","is","Chủ ngữ it đi với is."]]);
+h+=sec("Exercise 5. Choose the best answer",[
+["____ your book, please!",["Open","Touch","Go","Speak"],"Open","talk","Open your book là mở sách ra. Touch là chạm, Go là đi, Speak là nói."],
+["What’s her hobby? – She likes ____.",["cook","cooks","cooking","to cooking"],"cooking","gram","Nói sở thích dùng like + động từ thêm -ing."],
+["____ I go out, Ms. Hoa? – No, you can’t.",["Do","May","Are","Is"],"May","gram","May I go out? là câu xin phép ra ngoài."],
+["What do you do at ____? – I play table tennis.",["break time","hobby","school thing","colour"],"break time","talk","At break time nghĩa là vào giờ ra chơi."]
+].map(([s,o,a,g,e],n)=>{const i=add(5,s,g,a,e);return box(i,n,mc(i,o))}).join(""));
+const B={a:"Yes, I do. It’s in my bag.",b:"Fine, thank you. And you?",c:"No, it isn’t. It’s Ben.",d:"OK, let’s go!"};
+h+=sec("Exercise 6. Read and match",split(Object.entries(B).map(([k,v])=>`<p>${k}. ${v}</p>`).join(""),[
+["How are you, Nam?","b","Hỏi thăm sức khỏe thì đáp Fine, thank you."],["Let’s go to the art room!","d","Lời rủ Let’s go thì đáp OK, let’s go."],["Do you have a notebook?","a","Câu hỏi Do you have thì đáp Yes, I do."],["Is that Bill?","c","Câu hỏi Is that thì đáp No, it isn’t."]
+].map(([s,a,e],n)=>{const i=add(6,s,"talk",a,e);return box(i,n,`<select class="m" data-i="${i}" aria-label="Chọn câu nối"><option value="">Chọn</option>${Object.keys(B).map(k=>`<option>${k}</option>`).join("")}</select>`)}).join("")));
+h+=sec("Exercise 7. Complete the dialogue",split("<b>Words:</b><p>eyes, colour, old, badminton</p>",[
+["How ____ are you? – I’m eight years old.","old","How old dùng để hỏi tuổi."],["What ____ is your ruler? – It’s yellow.","colour","Câu trả lời là màu vàng nên hỏi What colour."],["Touch your ____, please!","eyes","Trong hộp chỉ có eyes là bộ phận cơ thể."],["At break time, I play ____ with my friends.","badminton","Play badminton là chơi cầu lông."]
+].map(([s,a,e],n)=>{const i=add(7,s,"read",a,e);return box(i,n,inp(i))}).join("")));
+h+=sec("Exercise 8. Find and correct the mistake (bấm vào từ sai rồi gõ từ đúng)",[
+["What are your name? – My name’s Mai.",1,"is","Your name là số ít nên dùng is."],["What colour is they? – They are green.",2,"are","They là số nhiều nên dùng are."],["He like swimming and running.",1,"likes","Chủ ngữ He nên động từ thêm s."],["May I come out? – Yes, you can. (xin vào lớp)",3,"in","Xin vào lớp là May I come in?"]
+].map(([s,k,f,e],n)=>{const w=s.split(" "),i=add(8,s,"gram",`${w[k].replace("?","")} (từ thứ ${k+1}) → ${f}`,e);return box(i,n,`<div class="fix" data-i="${i}">${w.map((x,j)=>`<button class="chip lock" data-j="${j}">${x}</button>`).join(" ")}<p>Sửa thành: <input class="lock"></p></div>`)}).join(""));
+h+=sec("Exercise 9. Reorder the words",[
+[["is","my","This","teacher,","Mr. Long."],"This is my teacher, Mr. Long.","This is dùng để giới thiệu người."],[["do","What","at","you","do","break time?"],"What do you do at break time?","Câu hỏi bắt đầu bằng What do you do."],[["have","I","pen","a","and","ruler.","a"],"I have a pen and a ruler.","Mẫu câu: I have a, rồi đến đồ vật."],[["your","hobby?","What","is","–","It’s","dancing."],"What is your hobby? – It’s dancing.","Câu hỏi đứng trước, câu trả lời đứng sau."]
+].map(([w,a,e],n)=>{const i=add(9,"Bấm các từ theo đúng thứ tự","gram",a,e);if(n==2)alt[i]="I have a ruler and a pen";return box(i,n,chips(i,w," "))}).join(""));
+h+=sec("Exercise 10. Read and write T or F",split("Hi! My name is Lucy. I am eight years old. This is my school. It is big and nice. At break time, I play chess in the classroom with Minh. I have a pink school bag and two black pens. My hobby is singing and drawing.",[
+["Lucy is nine years old.","F","Bài viết “I am eight years old”, không phải nine."],["She plays chess with Minh at break time.","T","Bài viết “I play chess in the classroom with Minh”."],["Her school bag is pink and her pens are black.","T","Bài viết “a pink school bag and two black pens”."],["Her hobby is cooking.","F","Sở thích của Lucy là singing and drawing."]
+].map(([s,a,e],n)=>{const i=add(10,s,"read",a,e);return box(i,n,inp(i))}).join("")));
+$("#app").insertAdjacentHTML("beforeend",`<div class="box"><h2>Phần đọc và viết</h2></div>`+h);
+document.querySelectorAll("input.txt,select.m").forEach(e=>e.oninput=e.onchange=()=>ans[e.dataset.i]=e.value.trim());
+document.querySelectorAll(".pick").forEach(d=>{const got=[],bs=d.querySelectorAll(".chip"),upd=()=>{d.querySelector(".out").textContent=ans[d.dataset.i]=got.join(d.dataset.sep)};
+ bs.forEach(b=>b.onclick=()=>{got.push(b.textContent);b.disabled=true;upd()});
+ d.querySelector(".clr").onclick=()=>{got.length=0;bs.forEach(b=>b.disabled=false);upd()}});
+document.querySelectorAll(".fix").forEach(d=>{let j=-1;const t=d.querySelector("input"),bs=d.querySelectorAll(".chip"),upd=()=>{ans[d.dataset.i]=j>=0&&t.value.trim()?`${bs[j].textContent.replace("?","")} (từ thứ ${j+1}) → ${t.value.trim()}`:""};
+ bs.forEach(b=>b.onclick=()=>{j=+b.dataset.j;bs.forEach(x=>x.classList.toggle("sel",x==b));upd()});t.oninput=upd});
+const norm=s=>s.toLowerCase().replace(/\./g,"").replace(/'/g,"’").replace(/\s+/g," ").trim();
+const isOk=i=>[Q[i][3],alt[i]].some(a=>a&&norm(a)===norm(ans[i]));
+const name=i=>(Q[i][0]<4?"Task "+Q[i][0]:"Exercise "+(Q[i][0]-3))+": "+Q[i][1];
+
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;const i=b.dataset.i;ans[i]=b.dataset.v;document.querySelectorAll(`.opt[data-i="${i}"]`).forEach(x=>{x.classList.toggle("sel",x==b);x.setAttribute("aria-pressed",x==b)})});
+document.querySelectorAll("input.ans").forEach(e=>e.oninput=()=>ans[e.dataset.i]=e.value.trim().toUpperCase());
+
+/* Giọng đọc */
+const syn=window.speechSynthesis;let token=0,cur=null,pos=0,paused=false,timer;
+const status=(k,s)=>$("#st"+k).textContent=s;
+function voiceFor(w){const v=syn.getVoices().filter(v=>/^en/i.test(v.lang));
+ const fem=v.find(x=>/female|samantha|zira|karen|victoria|susan|aria|jenny/i.test(x.name));
+ const male=v.find(x=>/\bmale|david|daniel|alex|fred|mark|guy|george/i.test(x.name));
+ return (w=="b"?male:fem)||v[0]||null}
+function stop(){token++;clearTimeout(timer);if(syn)syn.cancel()}
+function play(k,from){if(!syn){status(k,"Trình duyệt này chưa hỗ trợ đọc. Hãy mở bằng Chrome, Edge hoặc Safari.");return}
+ stop();if(cur!==null)status(cur,"");cur=k;pos=from;paused=false;
+ const lines=scripts[k].flatMap(([w,s])=>s.match(/[^.!?]+[.!?]+/g).map(x=>[w,x.trim()]));
+ const my=token;status(k,"Đang đọc");
+ (function next(){if(my!=token)return;if(pos>=lines.length){status(k,"Đã đọc xong");cur=null;return}
+  const [w,s]=lines[pos],u=new SpeechSynthesisUtterance(s);
+  u.lang="en-US";u.volume=1;u.rate=.85;u.pitch={b:.85,g:1.3,t:1.05,s:1.5,n:1}[w];const v=voiceFor(w);if(v)u.voice=v;
+  u.onend=()=>{if(my!=token)return;pos++;timer=setTimeout(next,700)};
+  u.onerror=()=>{if(my==token)status(k,"Chưa đọc được. Con bấm Đọc lại nhé.")};
+  window.keep=u;syn.speak(u)})()}
+function pause(k){if(cur!==k)return;if(paused)play(k,pos);else{stop();paused=true;status(k,"Đang tạm dừng")}}
+if(syn)syn.getVoices();
+
+/* Hiệu ứng */
+let ac;
+function beep(ok){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=ok?"sine":"sawtooth";o.frequency.setValueAtTime(ok?880:180,n);o.frequency.setValueAtTime(ok?1320:130,n+.12);g.gain.setValueAtTime(ok?.25:.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.35);o.connect(g).connect(ac.destination);o.start();o.stop(n+.36)}
+function confetti(n){for(let i=0;i<n;i++){const d=document.createElement("i");d.className="conf";d.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:hsl(${Math.random()*360} 90% 55%)`;document.body.append(d);setTimeout(()=>d.remove(),1700)}}
+
+/* Chấm điểm */
+const show=(v,i)=>v?(Q[i][0]<4&&label[v]||v):"(chưa trả lời)";
+const causes=["Chưa biết từ vựng","Chưa hiểu cấu trúc câu","Chưa biết tìm từ khóa","Con bất cẩn, nghe hoặc đọc sót"];
+let asked=false;
+$("#submit").onclick=()=>{
+ const miss=ans.filter(a=>!a).length;
+ if(miss&&!asked){asked=true;$("#warn").textContent=`Con còn ${miss} câu chưa làm. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.`;return}
+ done=true;stop();$("#warn").textContent="";$("#submit").hidden=true;
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ document.querySelectorAll("#app .opt,#app input,#app select,#app .lock").forEach(e=>e.disabled=true);
+ Q.forEach((q,i)=>setTimeout(()=>{const ok=isOk(i),box=$("#q"+i);
+  box.classList.add(ok?"ok":"no");if(!ok)box.classList.add("shake");beep(ok);if(ok)confetti(4);
+  box.querySelectorAll(".opt").forEach(b=>{if(b.dataset.v==q[3])b.classList.add("right");else if(b.dataset.v==ans[i])b.classList.add("wrong")});
+  box.insertAdjacentHTML("beforeend",`<div class="fb"><b>${ok?"✔ Đúng":"✘ Sai"}</b><br>Con trả lời: <span class="mine"></span><br>Đáp án đúng: ${show(q[3],i)}<br>${q[5]}${ok?"":`<br><label>Vì sao con sai? <select data-c="${i}"><option value="">Con chọn nhé</option>${causes.map(x=>`<option>${x}</option>`).join("")}</select></label>`}</div>`);
+  box.querySelector(".mine").textContent=show(ans[i],i);
+  if(i==Q.length-1){$("#show").hidden=$("#again").hidden=false;report()}
+ },i*80))};
+
+function report(){
+ const good=Q.map((q,i)=>isOk(i)),n=good.filter(Boolean).length;
+ const stat=Object.keys(G).map(g=>{const all=Q.map((q,i)=>i).filter(i=>Q[i][2]==g),d=all.filter(i=>good[i]).length;return{g:G[g],d,m:all.length,pc:Math.round(d/all.length*100)}});
+ const list=f=>stat.filter(f).map(s=>`<li>${s.g}: đúng ${s.d}/${s.m} câu (${s.pc}%)</li>`).join("")||"<li>Không có mảng nào</li>";
+ const worst=[...stat].sort((a,b)=>a.pc-b.pc)[0];
+ const why=[...document.querySelectorAll("select[data-c]")].map(s=>`<li>${name(+s.dataset.c)}: ${s.value||"chưa chọn (đóng báo cáo, chọn ở câu màu đỏ rồi mở lại)"}</li>`).join("");
+ $("#report").innerHTML=`<h2>Báo cáo năng lực: <span id="who"></span></h2><h1>Đúng ${n}/${Q.length} câu</h1><p>${n==Q.length?"Tuyệt vời, con đúng tất cả!":n>=Q.length*.75?"Giỏi lắm, con làm rất tốt!":n>=Q.length*.5?"Con đang tiến bộ, mình nghe lại các câu sai nhé!":"Không sao cả, mỗi lần nghe lại con sẽ giỏi hơn!"}</p>
+ <h2>Đã nắm chắc (trên 80%)</h2><ul>${list(s=>s.pc>80)}</ul><h2>Chưa ổn định (50% đến 80%)</h2><ul>${list(s=>s.pc>=50&&s.pc<=80)}</ul><h2>Cần củng cố (dưới 50%)</h2><ul>${list(s=>s.pc<50)}</ul>
+ ${n<Q.length?`<h2>Vấn đề cần ưu tiên</h2><p>${worst.g} (đúng ${worst.pc}%). Mỗi mảng chỉ có vài câu nên thầy cô hãy hỏi thêm con trước khi kết luận.</p><h2>Nguyên nhân con tự nhận</h2><ul>${why}</ul>`:""}
+ <h2>Giải thích từng câu</h2>${Q.map((q,i)=>`<div class="q ${good[i]?"ok":"no"}"><div class="fb"><b>${good[i]?"✔":"✘"} ${name(i)}</b><br>Con trả lời: <span class="a${i}"></span><br>Đáp án đúng: ${show(q[3],i)}<br>${q[5]}</div></div>`).join("")}
+ <p><button onclick="document.querySelector('#modal').style.display='none'">Về trang bài làm</button></p>`;
+ $("#who").textContent=$("#name").value||"Học sinh";
+ ans.forEach((a,i)=>$("#report .a"+i).textContent=show(a,i));
+ $("#modal").style.display="block";$("#modal").scrollTop=0}
+$("#show").onclick=report;$("#again").onclick=()=>location.reload();
+
+for(let i=0;i<24;i++){const s=document.createElement("span");s.textContent=["⭐","🌸","🍓","🐱","🍊","🌼","🍎","🎈"][i%8];s.style.cssText=`left:${(i*37)%96}%;top:${(i*53)%94}%;animation-delay:-${i%7}s`;$("#sky").append(s)}
+</script>
+</body>
+</html>
